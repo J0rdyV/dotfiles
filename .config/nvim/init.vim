@@ -39,6 +39,9 @@ autocmd FileType markdown highlight MarkdownMoved guifg=#b16286 ctermfg=132 gui=
 autocmd FileType markdown,text set wrap linebreak nonumber columns=80 filetype=markdown
 autocmd FileType twig set syntax=html
 autocmd FileType c,cpp,css,java,html,php,vimwiki,markdown,sql,text,sh autocmd BufWritePre <buffer> %s/\s\+$//e
+
+" Remove trailing spaces
+autocmd BufWritePre *.md :%s/\s\+$//e
 autocmd BufReadPost * if @% !~# '\.git[\/\\]COMMIT_EDITMSG$' && line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g`\"" | endif
 
 map j gj

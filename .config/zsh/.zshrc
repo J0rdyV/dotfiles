@@ -73,7 +73,8 @@ export GPG_TTY=$(tty)
 
 # gruvbox colors and font in tty
 if [ "$TERM" = "linux" ]; then
-    setfont ter-p22n
+    printf '\033%%G'          # force Linux console UTF-8 output mode
+    setfont -m none -f ter-v22n
     echo -en "\e]P032302f" #black
     echo -en "\e]P8928374" #darkgrey
     echo -en "\e]P1CC241D" #darkred
@@ -93,4 +94,3 @@ if [ "$TERM" = "linux" ]; then
     clear #for background artifacting
 fi
 
-source /etc/profile.d/plan9.sh

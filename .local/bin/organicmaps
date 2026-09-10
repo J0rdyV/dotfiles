@@ -1,0 +1,2 @@
+#!/bin/sh
+OMaps -data_path /usr/share/organicmaps/data

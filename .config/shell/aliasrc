@@ -28,6 +28,7 @@ alias \
 	lynx="lynx -vikeys" \
 	chrome="chromium" \
 	browser="chromium" \
+	MAKE="make" \
 
 # Colorize commands when possible.
 alias \
@@ -61,8 +62,6 @@ alias \
 
 # Set personal aliases
 alias \
-	rdp='(){ xfreerdp /w:1920 /h:1000 /v:$1 ;}' \
-	webc='(){ v4l2-ctl -d /dev/video0 -c exposure_absolute=$1; }' \
 	rm='rm -i' \
 	sloc="find -name '*.php' | xargs wc -l" \
 	weather='curl wttr.in/\?0pQ' \
@@ -72,6 +71,7 @@ alias \
 	fortuneob="fortune oblique-strategies" \
 	pacman_autoremove="pacman -Rcs $(pacman -Qdtq)" \
 	'nerd-dictation'="${XDG_CONFIG_HOME}/nerd-dictation/nerd-dictation" \
+	excel="sc-im"\
 
 # work
 alias \
@@ -85,7 +85,9 @@ alias \
 	yarn_watch='docker-compose run -u node --rm -e YARN_REGISTRY -e PUPPETEER_SKIP_CHROMIUM_DOWNLOAD node yarn run webpack-dev --watch' \
 	akeneo_queue='bin/docker/console messenger:consume ui_job import_export_job data_maintenance_job --env=prod' \
 	akeneo_reset_indexes='bin/docker/console akeneo:elasticsearch:reset-indexes && bin/docker/console pim:product:index --all && bin/docker/console pim:product-model:index --all' \
-	'bin/console'='bin/docker/console'
+	'bin/console'='bin/docker/console' \
+	opencode='OPENCODE_MESSAGE_QUEUE_MODE=hold opencode' \
+	codex='npx @openai/codex' \
 
 # enable failsafes
 #alias \

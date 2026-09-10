@@ -5,7 +5,7 @@
     width = 300
     #height = 300
     origin = top-right
-    offset = 20x45
+    offset = 22x40
     separator_height = 3
     padding = 15
     horizontal_padding = 8
@@ -21,18 +21,19 @@
 
 [urgency_low]
 	# bruin
-    frame_color = "#cc241d"
+    frame_color = "#fabd2f"
 
 [urgency_normal]
 	# geel
-    frame_color = "#cc241d"
+    frame_color = "#fabd2f"
 
 [urgency_critical]
 	# rood
-    frame_color = "#cc241d"
+    frame_color = "#fabd2f"
     timeout = 0
 
 
+    #frame_color = "#cc241d"
 # col_gray[]       = "#928374";
 # col_red[]        = "#cc241d";
 # col_green[]      = "#b8bb26";

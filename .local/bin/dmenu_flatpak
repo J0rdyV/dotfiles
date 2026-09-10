@@ -1,0 +1,17 @@
+#!/bin/sh
+
+apps=$(flatpak list --app --columns=name,application)
+
+choice=$(
+    printf '%s\n' "$apps" |
+    cut -f1 |
+    sort -f |
+    dmenu -i -l 15 -p "Flatpak:"
+) || exit 0
+
+app_id=$(
+    printf '%s\n' "$apps" |
+    awk -F '\t' -v name="$choice" '$1 == name { print $2; exit }'
+)
+
+[ -n "$app_id" ] && exec flatpak run "$app_id"
