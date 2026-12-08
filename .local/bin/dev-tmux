@@ -1,8 +1,15 @@
 #!/bin/sh
-tmux new-session -d -n main
-tmux split-window -h 'vimwiki' 
+tmux new-session -d
+tmux split-window -h 'vimwiki'
 tmux split-window -v 'dca'
-tmux new-window -d 'ncmpcpp'
-tmux new-window -d -n gpt
-tmux send-keys -t gpt "ask-gpt 'hello'" Enter
+#tmux new-window -d 'ncmpcpp'
+if [[ "$#" -eq 1 ]]; then
+	tmux new-window -d -n opencode
+	tmux send-keys -t opencode "cd ~/induxx/projects/$1 && opencode" Enter
+	tmux new-window -d -n zsh
+	tmux send-keys -t zsh "cd ~/induxx/projects/$1" Enter
+else
+	tmux new-window -d
+	tmux new-window -d
+fi
 tmux -2 attach-session -d

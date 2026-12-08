@@ -16,13 +16,14 @@ set tabstop=4
 set shiftwidth=4
 "set noswapfile
 set termguicolors
+set shortmess+=A
 colorscheme vim
 for f in split(glob('$XDG_CONFIG_HOME/nvim/plugins/*.vim'), '\n')
     exe 'source' f
 endfor
 
 hi Normal ctermbg=none guibg=none
-
+autocmd! nvim.swapfile
 " Blue brackets
 autocmd FileType markdown syntax match MarkdownBrackets /\[.\{-}\]/
 autocmd FileType markdown highlight MarkdownBrackets guifg=#83a598 ctermfg=109
@@ -36,6 +37,10 @@ autocmd FileType markdown highlight MarkdownDone guifg=#98971a ctermfg=106 gui=b
 autocmd FileType markdown syntax match MarkdownMoved /^[<>]/
 autocmd FileType markdown highlight MarkdownMoved guifg=#b16286 ctermfg=132 gui=bold
 
+" Set new file and files that do not have extensions default to markdown
+autocmd BufEnter * if empty(&filetype) && empty(expand('%:e')) | setfiletype markdown | endif
+
+" Default file type sets
 autocmd FileType markdown,text set wrap linebreak nonumber columns=80 filetype=markdown
 autocmd FileType twig set syntax=html
 autocmd FileType c,cpp,css,java,html,php,vimwiki,markdown,sql,text,sh autocmd BufWritePre <buffer> %s/\s\+$//e

@@ -1,0 +1,63 @@
+#!/bin/sh
+
+IMAGES_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/images"
+VIEWER="${IMAGE_VIEWER:-sxiv}"
+
+cd $IMAGES_DIR
+
+if [ $(tty) ] && [ -z $1 ]; then
+	IMAGE=$(ls -t $IMAGES_DIR 2>/dev/null | fzf --bind enter:accept-or-print-query)
+	if [ -n "$IMAGE" ]; then
+		# If the name doesn't have an extension, default to .png
+		case "$IMAGE" in
+			*.*) FILENAME="$IMAGE" ;;
+			*)   FILENAME="${IMAGE}.png" ;;
+		esac
+
+		if [ -f "$IMAGES_DIR/$FILENAME" ]; then
+			# Existing image: open in viewer
+			if command -v "$VIEWER" >/dev/null 2>&1; then
+				"$VIEWER" "$IMAGES_DIR/$FILENAME" &
+			else
+				feh "$IMAGES_DIR/$FILENAME" >/dev/null 2>&1 &
+			fi
+		else
+			# New image name: take a screenshot with that name
+			scrot -s "$IMAGES_DIR/$FILENAME" -e 'xclip -selection c -t image/png < "$f"'
+			if [ -f "$IMAGES_DIR/$FILENAME" ]; then
+				if command -v "$VIEWER" >/dev/null 2>&1; then
+					"$VIEWER" "$IMAGES_DIR/$FILENAME" &
+				else
+					feh "$IMAGES_DIR/$FILENAME" >/dev/null 2>&1 &
+				fi
+			fi
+		fi
+	fi
+else
+	IMAGE=$(ls -t $IMAGES_DIR 2>/dev/null | dmenu -l 30 -p 'Image Notes ')
+	if [ -n "$IMAGE" ]; then
+		case "$IMAGE" in
+			*.*) FILENAME="$IMAGE" ;;
+			*)   FILENAME="${IMAGE}.png" ;;
+		esac
+
+		if [ -f "$IMAGES_DIR/$FILENAME" ]; then
+			# Existing image: open in viewer
+			if command -v "$VIEWER" >/dev/null 2>&1; then
+				"$VIEWER" "$IMAGES_DIR/$FILENAME" &
+			else
+				feh "$IMAGES_DIR/$FILENAME" >/dev/null 2>&1 &
+			fi
+		else
+			# New image name: take a screenshot with that name
+			scrot -s "$IMAGES_DIR/$FILENAME" -e 'xclip -selection c -t image/png < "$f"'
+			if [ -f "$IMAGES_DIR/$FILENAME" ]; then
+				if command -v "$VIEWER" >/dev/null 2>&1; then
+					"$VIEWER" "$IMAGES_DIR/$FILENAME" &
+				else
+					feh "$IMAGES_DIR/$FILENAME" >/dev/null 2>&1 &
+				fi
+			fi
+		fi
+	fi
+fi

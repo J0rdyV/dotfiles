@@ -10,8 +10,9 @@
     padding = 15
     horizontal_padding = 8
     text_icon_padding = 0
+	font =  JetBrains Mono NL Medium 12
     # font = Cascadia Code SemiLight 14
-    font = Terminus 14
+    #font = Terminus 14
     line_height = 0
     min_icon_size = 0
     max_icon_size = 16

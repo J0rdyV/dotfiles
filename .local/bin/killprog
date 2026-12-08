@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+choice="$(
+  ps -u "$USER" -o comm= \
+    | sort -u \
+    | dmenu -i -p "Kill program:"
+)"
+
+[ -n "$choice" ] || exit 0
+
+pkill -u "$USER" -x "$choice"

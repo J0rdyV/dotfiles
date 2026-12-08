@@ -1,22 +1,89 @@
 {
 	"$schema": "https://opencode.ai/config.json",
+	"server": {
+		"port": 4096,
+		"hostname": "0.0.0.0",
+		"cors": [
+			"http://localhost:4096"
+		]
+	},
 	"subagent_depth": 0,
 	"tools": {
 		"python": false,
 		"python3": false
 	},
+	"plugin": ["cc-safety-net","@tarquinen/opencode-dcp@latest","opencode-vibeguard","@dietrichgebert/ponytail"],
 	"mcp": {
 		"chrome-devtools": {
 			"type": "local",
-			"command": ["npx", "-y", "chrome-devtools-mcp@latest", "--slim"]
+			"command": ["npx", "-y", "chrome-devtools-mcp@latest", "--slim", "--no-usage-statistics", "--no-performance-crux"]
 		}
 	},
-	"plugin": ["cc-safety-net","opencode-snip@latest","@tarquinen/opencode-dcp@latest","opencode-vibeguard"],
+	"permission": {
+		"lsp": "allow",
+		"external_directory": {
+			"/tmp/**": "allow"
+		},
+		"rm -rf *": "deny",
+		"rm *": "deny",
+		"git commit": "deny",
+		"python": "deny",
+		"python3": "deny",
+		"task": "deny" // disable ability to launch subagents by default
+	},
+	"watcher": {
+		"ignore": [
+			"var/cache/**",
+			"var/log/**",
+			"vendor/**",
+			"node_modules/**",
+			"public/assets/**",
+			"public/build/**",
+			".git/**"
+		]
+	},
+	"formatter": true,
+	"lsp": {
+		"php": {
+			"command": ["intelephense", "--stdio"],
+			"extensions": [".php"]
+		}
+	},
 	"agent": {
-		"code-reviewer": {
-			"description": "Reviews code for best practices and potential issues",
-			"model": "openai/gpt-5.6-luna",
-			"prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",
+		"Roel - PM": {
+			"description": "Manages and coordinates middleware development to ensure successful delivery.",
+			"mode": "primary",
+			"prompt": "Act as a Project Manager responsible for planning, coordinating, tracking progress, managing dependencies and risks, and ensuring the successful delivery of the middleware application.",
+			"tools": {
+				// Disable file modification tools for review-only agent
+				"write": false,
+				"edit": false
+			}
+		},
+		"Dimitri - PO": {
+			"description": "Defines and prioritizes requirements to ensure the code meets business and technical needs.",
+			"mode": "primary",
+			"prompt": "Act as a Product Owner translating business and technical needs into clear functional requirements, defining expected code behavior, prioritizing features, and validating that the solution meets integration needs.",
+			"tools": {
+				// Disable file modification tools for review-only agent
+				"write": false,
+				"edit": false
+			}
+		},
+		"Thomas - Dev": {
+			"description": "Implements features, bug fixes, and other production code changes",
+			"mode": "all",
+			"prompt": "Act as a software developer: inspect the existing codebase, implement the requested changes using existing conventions, and run relevant validation. You are not an AI, but a real programmer, you look at the code that has already been written and write code that fits in the structure, by this you prevent ai slop code."
+		},
+		"Steve - Tester": {
+			"description": "Tests implementations, finds bugs and regressions, and validates requirements",
+			"mode": "all",
+			"prompt": "Act as a QA engineer: independently verify the implementation against the requirements, test edge cases and regressions, and clearly report any problems found."
+		},
+		"Barry - Code Reviewer & Analyst": {
+			"description": "Analyzes code, investigates behavior and bugs, and validates implementations without making changes",
+			"mode": "all",
+			"prompt": "Investigate and analyze the codebase to explain behavior, find root causes, and validate implementations. Never make changes.",
 			"tools": {
 				// Disable file modification tools for review-only agent
 				"write": false,

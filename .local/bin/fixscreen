@@ -13,7 +13,5 @@ else
 	xrandr --output HDMI-1 --auto --output eDP-1 --auto --$1 HDMI-1
 fi
 
-# Set wallpaper
-feh --no-fehbg --bg-fill --image-bg "#32302f" \
-	"$XDG_DATA_HOME"/wallpaper.png &
+wallpaper
 

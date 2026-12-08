@@ -1,2 +1,2 @@
 #!/bin/sh
-st -c float -f 'Terminus:size=12' $@
+st -c float -g 140x36 $@

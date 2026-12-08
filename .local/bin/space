@@ -19,7 +19,7 @@ if [ $(tty) ] && [ -z $1 ]; then
 		eval "space"
 	fi
 else
-	SPACE=$(ls -t $SPACES_DIR | dmenu -fn 'Terminus:size=12' -l 30 -p 'Space ' )
+	SPACE=$(ls -t $SPACES_DIR | dmenu -l 30 -p 'Space ' )
 	if [ -n "$SPACE" ]; then
 		if [ ! -f "$SPACES_DIR/$SPACE" ]; then
 			SPACECENTER=$(printf '%-9s' "$SPACE" | sed -e 's/ /./g')
@@ -27,7 +27,7 @@ else
 			sed -i -e "s/xxxxxxxxx/$SPACECENTER/g" "$SPACES_DIR/$SPACE.space"
 			SPACE="$SPACE.space"
 		fi
-		st -f 'Terminus:size=12' -t spaces -c spaces -e sh -c "$EDITOR $SPACES_DIR/$SPACE"
+		st -t spaces -c spaces -e sh -c "$EDITOR $SPACES_DIR/$SPACE"
 		if [ -f "$SPACES_DIR/$SPACE" ] && [ "$(cat $SPACES_DIR/$SPACE)" == "" ]; then
 			echo 'Deleting empty file'
 			rm "$SPACES_DIR/$SPACE"

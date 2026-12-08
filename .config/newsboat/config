@@ -2,8 +2,10 @@
 #auto-reload yes
 refresh-on-startup no
 max-items 0
-show-read-feeds no
+show-read-feeds yes
 show-read-articles no
+show-title-bar no
+show-keymap-hint no
 
 external-url-viewer "urlscan -dc -r 'linkhandler {}'"
 
@@ -32,7 +34,7 @@ color listfocus black yellow standout bold
 color listnormal_unread blue default
 color listfocus_unread yellow default bold
 color info red black bold
-color article white default bold
+color article white default
 
 # browser "qutebrowser --target private-window"
 browser "lynx"

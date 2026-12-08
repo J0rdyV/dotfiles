@@ -1,6 +1,6 @@
 #!/bin/sh
 
-redshift -O 5000k &   # Remove blue light
+redshift -O 4500k &   # Remove blue light
 clipmenud &           # Enable clipboard history
 xcompmgr &            # Enable opacity
 #numlockx &            # Set numlock

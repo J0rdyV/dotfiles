@@ -1,1 +1,2 @@
-st -i -g 34x6+800+300 -f "Terminus:size=18:antialias=true:autohint=true" -t "stdc" -c "stdc" -e sh -c "dca"
+#!/bin/sh
+st -i -g 34x6+800+300 -f "JetBrains Mono NL Medium:pixelsize=25:style=Medium,Regular:antialias=true:autohint=true" -t "stdc" -c "stdc" -e sh -c "dca"
